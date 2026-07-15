@@ -1,7 +1,9 @@
 # Plan — Défi IA 2019 (Fake News Detection), version "état de l'art à jour"
 
-Statut : **à valider avant d'écrire le code de modélisation.**
+Statut : **plan validé dans son principe ; reste à coder (Palier 0 en premier).**
 Dataset et stratégie de calcul détaillés dans [dataset.md](dataset.md) et [compute_strategy.md](compute_strategy.md).
+Pour l'exhaustif (hypothèses, techniques, feuille de route priorisée), voir **[playbook.md](playbook.md)** —
+c'est le document maître. Pour reprendre dans une nouvelle session : **[handoff.md](handoff.md)**.
 
 ## Objectif
 

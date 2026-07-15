@@ -10,10 +10,14 @@ graph neural networks), en gardant un protocole d'évaluation rigoureux vu la pe
 
 ## Où regarder en premier
 
-- [docs/plan.md](docs/plan.md) — le plan de travail (étapes A→E), **à valider avant tout code de modélisation**.
+- [docs/handoff.md](docs/handoff.md) — **à lire en premier** pour reprendre le projet (état, prochaine action).
+- [docs/playbook.md](docs/playbook.md) — **le document maître** : toutes les hypothèses et techniques
+  envisageables sur ce dataset, feuille de route priorisée pour maximiser le F1 au leaderboard.
+- [docs/plan.md](docs/plan.md) — le plan de travail (étapes A→E).
 - [docs/dataset.md](docs/dataset.md) — ce qu'on sait du dataset après inspection.
-- [docs/compute_strategy.md](docs/compute_strategy.md) — pourquoi Kaggle Notebooks pour les étapes GPU (C/D),
-  et ce qui a été écarté (Colab headless) ou mis en option (PC perso via SSH).
+- [docs/compute_strategy.md](docs/compute_strategy.md) — où tournent les étapes GPU (C/D). **MàJ : crédit
+  Kaggle épuisé → GPU local**, Kaggle/SSH en fallback.
+- [docs/experiments_log.md](docs/experiments_log.md) — journal d'expériences (à remplir à chaque run).
 - [docs/informations_competition_original.txt](docs/informations_competition_original.txt) — le brief
   original de la compétition, conservé tel quel.
 
@@ -55,4 +59,6 @@ pip install -r requirements-local.txt
 
 ## Statut
 
-Architecture et données en place. Plan en attente de validation (voir [docs/plan.md](docs/plan.md)).
+Architecture, données et documentation en place. Plan validé dans son principe. Prochaine étape : coder le
+Palier 0 (protocole d'évaluation en CV répétée), cf. [docs/handoff.md](docs/handoff.md) et
+[docs/playbook.md](docs/playbook.md) §15.

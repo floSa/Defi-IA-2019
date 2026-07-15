@@ -1,5 +1,10 @@
 # Stratégie de calcul distant (étapes C/D : transformer + GNN)
 
+> **MISE À JOUR (crédit Kaggle épuisé).** Les étapes GPU tournent désormais **en local sur un PC avec GPU**
+> (PC perso RTX 4060 Ti 8 Go, ou autre). Plus d'orchestration Kaggle : exécution directe, `requirements-gpu.txt`
+> installé sur ce PC. Kaggle et le PC-via-SSH ci-dessous restent documentés comme **fallbacks** si besoin d'un
+> GPU plus gros ou de calcul déporté. Le reste de ce document décrit l'analyse initiale des options.
+
 Contexte : cette machine de dev n'a pas de GPU. Le PC perso a une **RTX 4060 Ti (8 Go VRAM), 64 Go RAM,
 CPU récent (9600X)**. Question posée : peut-on piloter un GPU distant (Colab, PC perso) depuis cet environnement ?
 
