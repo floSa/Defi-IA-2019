@@ -7,6 +7,12 @@ sens sur ce dataset précis, avec pour chaque item l'impact attendu, l'effort, e
 Lié à : [dataset.md](dataset.md) (chiffres du dataset), [plan.md](plan.md) (déroulé A→E),
 [compute_strategy.md](compute_strategy.md) (où tourne le GPU).
 
+> **⚠️ Lire d'abord [eda_findings.md](eda_findings.md).** L'EDA a révélé (a) une **fuite d'ID** qui donne une
+> soumission quasi-parfaite mais sans intérêt ML → **l'ID est banni comme feature** dans tout ce playbook ;
+> (b) un **signal social seul ≈ 0.92 F1** = la vraie baseline à battre. Bonus : la règle-ID sert d'**oracle**
+> pour estimer le F1-test de nos modèles honnêtes sans soumettre. Les hypothèses H1/H2/H4/H6/H7 sont déjà
+> tranchées (voir §16).
+
 Légende impact/effort : ⭐⭐⭐ fort / ⭐⭐ moyen / ⭐ faible. 🕒 = effort.
 
 ---
@@ -338,6 +344,9 @@ On liste des hypothèses claires ; chaque expérience en valide/invalide une. C'
 - ❌ Stacker 15 modèles avec un méta-modèle complexe sur 193 points → le stacker overfit.
 - ❌ Optimiser le seuil sur le test/LB.
 - ❌ Sur-interpréter ±1 doc de différence au LB.
+- ❌ **Utiliser l'ID de la news comme feature** (ou toute transformation de l'ID) dans un modèle « honnête » :
+  c'est la fuite identifiée en EDA, elle donne un score parfait mais ne mesure aucune vraie capacité de
+  détection. L'ID ne sert QUE de soumission-trophée et d'oracle de validation, jamais d'entrée de modèle.
 
 ---
 

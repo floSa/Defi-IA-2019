@@ -25,6 +25,12 @@ fiablement.
   regarde en avant sur les IDs de test).
 - Un seul jeu de features "gelé" par fold pour comparer les modèles à armes égales.
 
+## Étape A0 — EDA (FAIT ✅)
+
+Voir [eda_findings.md](eda_findings.md). Conclusions : fuite d'ID (soumission-trophée ≈ 1.0, ID banni comme
+feature), signal social seul ≈ 0.92 F1 (baseline honnête à battre), pont transductif fort. La suite du plan
+vise à **battre 0.92 F1 sans utiliser l'ID**, en mesurant chaque modèle contre l'oracle règle-ID.
+
 ## Étape A — Baselines classiques, en local (CPU)
 
 Reproduire proprement une base de comparaison avant d'essayer de faire mieux :

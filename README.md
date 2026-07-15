@@ -14,6 +14,8 @@ graph neural networks), en gardant un protocole d'évaluation rigoureux vu la pe
 - [docs/playbook.md](docs/playbook.md) — **le document maître** : toutes les hypothèses et techniques
   envisageables sur ce dataset, feuille de route priorisée pour maximiser le F1 au leaderboard.
 - [docs/plan.md](docs/plan.md) — le plan de travail (étapes A→E).
+- [docs/eda_findings.md](docs/eda_findings.md) — **résultats de l'EDA** : fuite d'ID (soumission ≈ 1.0),
+  signal social seul ≈ 0.92 F1. Change la stratégie — à lire tôt.
 - [docs/dataset.md](docs/dataset.md) — ce qu'on sait du dataset après inspection.
 - [docs/compute_strategy.md](docs/compute_strategy.md) — où tournent les étapes GPU (C/D). **MàJ : crédit
   Kaggle épuisé → GPU local**, Kaggle/SSH en fallback.

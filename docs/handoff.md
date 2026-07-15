@@ -5,8 +5,17 @@ tout l'historique. **À lire en premier.**
 
 ## Où on en est (état au dernier commit)
 
-- **Phase actuelle : setup terminé, aucun code de modélisation écrit encore.** Architecture, données et
-  documentation en place. Le plan est validé dans son principe ; reste à coder le Palier 0 (protocole d'éval).
+- **Phase actuelle : EDA fait, découvertes majeures, 2 soumissions générées.** Architecture, données, docs
+  en place. Reste à coder le pipeline de modélisation « honnête » (Palier 0 → 1).
+- **⚠️ À lire absolument : [eda_findings.md](eda_findings.md).** Résumé :
+  - **Fuite d'ID** : `id ≤ 120 → real`, `id ≥ 121 → fake`, vrai 193/193 sur le train. Donne une soumission
+    quasi-parfaite (`outputs/submissions/sub_id_rule.csv`, F1 ≈ 1.0). C'est un artefact, pas du ML.
+  - **Signal social seul ≈ 0.92 F1** (leave-one-out) sans ID ni texte → la vraie baseline à battre
+    (`outputs/submissions/sub_collaborative.csv`).
+  - Les deux se confirment mutuellement (accord 44/47) + 2 quasi-doublons test↔train.
+- **Décision de cap** : l'ID est **banni comme feature** (fuite) ; on fait la vraie data science pour battre
+  0.92 F1 proprement. La règle-ID sert d'**oracle de validation** (≈ vérité de test) pour mesurer nos modèles
+  sans dépendre du leaderboard.
 - Données inspectées et rangées, dépôt git initialisé, docs complètes rédigées.
 
 ## Le dataset en une phrase
@@ -52,6 +61,11 @@ Puis Palier 1 (baselines fortes + signal collaboratif), cf. playbook §15.
 
 ## Environnement
 
-- CPU (étapes A/B) : `pip install -r requirements-local.txt`.
-- GPU (étapes C/D) : `pip install -r requirements-gpu.txt` sur le PC à GPU.
-- Rien n'est installé sur la machine de dev initiale (pas de pandas/sklearn/torch) — à faire dans un venv.
+- ⚠️ Sur la machine de dev initiale, `python3 -m venv` est **cassé** (paquet `python3-venv`/`ensurepip`
+  absent). Contournement utilisé : `python3 -m pip install --user --break-system-packages <libs>`.
+  Déjà installé : pandas, numpy, scikit-learn, scipy, networkx, pyyaml. Pour un venv propre :
+  `sudo apt install python3-venv`.
+- CPU (étapes A/B) : `requirements-local.txt`.
+- GPU (étapes C/D) : `requirements-gpu.txt` sur le PC à GPU (RTX 4060 Ti **16 Go** VRAM). Données externes
+  **autorisées** (corpus légitimes, jamais la solution/labels du concours) — prévu dans un second temps.
+- EDA reproductible sans aucune dépendance : `python3 notebooks/01_eda_free_points.py`.
