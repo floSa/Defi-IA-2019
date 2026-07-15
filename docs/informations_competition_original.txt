@@ -1,0 +1,83 @@
+Dataset Description
+English version
+
+This directory includes one fake news dataset that contain both the news contents and social context information.
+
+    News directory :
+        training: this directory contains the content of the news in the training set. Each file is a news stored in the txt format and contains the title, the summary and the content of the news. The name of the txt file is @news_id.txt where @news_id is the identifier of the news.
+        test: this directory contains the content of the news in the test set. The news are represented in the same format than for the training directory
+
+    newsUser.txt: the news-user relationship. For example, '240 1 1' means news 240 is posted/spreaded by user 1 for 1 time.
+
+    UserUser.txt: the user-user relationship. For example, '1589 1' means user 1589 is following user 1;
+
+    labels_training.txt: indicate whether the news in the training set is fake (1) or real (0). For example '23 0' means the news 23 is real.
+
+    random_submission.txt: an example of submission. The first column is the doc id and the second column is the predicted class (0 for real news and 1 for fake news)
+
+French version
+
+Ce répertoire comprend un ensemble de news réelles et fausses décrites à la fois par leur contenu et par leur contexte social.
+
+    Répertoire news:
+        training : ce répertoire contient le contenu des news de l'ensemble d'apprentissage. Chaque fichier est une news stockée au format txt et contient plusieurs informations textuelles sur la news (titre, résumé et contenu) Le nom du fichier txt est @news_id.txt où @news_id est l'identifiant de la news.
+        test : ce répertoire contient le contenu des news de l'ensemble test. Les nouvelles sont représentées dans le même format que pour l'annuaire de formation.
+
+    newsUser.txt : la relation news-user. Par exemple,'240 1 1' signifie que l'utilisateur 1 affiche/diffuse la nouvelle 240 pendant 1 fois.
+
+    UserUser.txt : la relation utilisateur-utilisateur. Par exemple,'1589 1' signifie que l'utilisateur 1589 suit l'utilisateur 1 ;
+
+    labels_training.txt : indique si les news dans le jeu d'apprentissage sont fausses (1) ou réelles (0). Par exemple,'23 0' signifie que la news 23 est réelle.
+
+    random_submission.txt : un exemple de soumission. La première colonne est l'identifiant de la news et la deuxième colonne est la classe prédite (0 pour les news réelles et 1 pour les fausses news).
+
+
+Contexte
+
+Cette compétition se déroule dans le contexte des masters "Statistiques et Econométrie" de TSE et SID de l'Université Paul Sabatier. Elle s'adresse aux étudiants de M1 SID qui ont suivi le module "Text and Network Mining" et à ceux du M2 SE qui ont suivi le module "Web Mining".
+Cas d'étude
+
+Pour chaque news, vous disposez de son contenu et de la manière dont elle s'est propagée sur le réseau Twitter. Sachant ces informations, serez-vous capable de prédire si la news est fausse ou réelle ?
+Objectif
+
+Vous devez combiner des méthodes d'analyse de réseaux et d'analyses de texte pour proposer un modèle prédictif concernant la véracité de la news.
+Références
+
+Shu, Kai, Sliva, Amy, Wang, Suhang, Tang, Jiliang & Liu, Huan (2017). Fake News Detection on Social Media: A Data Mining Perspective. ACM SIGKDD Explorations Newsletter, 19, 22-36.
+
+Shu, Kai, Wang, Suhang & Liu, Huan (2017). Exploiting Tri-Relationship for Fake News Detection. arXiv preprint arXiv:1712.07709.
+Evaluation
+English version
+
+During this competition, the F-measure will serve as the official evaluation metrics. You can find further information on the F-measure metric there:
+
+    https://en.wikipedia.org/wiki/F1_score
+
+Submission file format
+
+The submission file must have a header and should be formatted as follows.
+
+doc,class
+1,0
+2,1
+3,0
+...
+
+Class equals 0 means the news is predicted to be real whereas class equals 1 means the news is predicted to be fake.
+French version
+
+Pendant cette compétition, la F-measureservira de mesure d'évaluation officielle. Vous trouverez de plus amples informations sur la F-mesure sur la page Wikipédia de cet indicateur :
+
+    https://en.wikipedia.org/wiki/F1_score
+
+Format de fichier de soumission
+
+Le fichier de soumission doit avoir une en-tête et doit être formaté comme suit.
+
+doc,class
+1,0
+2,1
+3,0
+...
+
+Class égal à 0 signifie que la news est prédite réelle tandis que class égal à 1 signifie que la news est prédite fausse.

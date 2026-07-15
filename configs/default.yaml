@@ -1,0 +1,22 @@
+# Config de base — chemins uniquement pour l'instant.
+# Les hyperparamètres par étape (A/B/C/D) seront ajoutés au fur et à mesure, une fois le plan validé.
+
+paths:
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+  models_dir: outputs/models
+  submissions_dir: outputs/submissions
+
+data:
+  news_training_dir: data/raw/news/training
+  news_test_dir: data/raw/news/test
+  labels_file: data/raw/labels_training.txt
+  news_user_file: data/raw/newsUser.txt
+  user_user_file: data/raw/UserUser.txt
+  sample_submission_file: data/raw/random_submission.txt
+
+eval:
+  n_splits: 5
+  n_repeats: 5
+  random_state: 42

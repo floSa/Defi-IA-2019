@@ -1,0 +1,29 @@
+# Data (kept out of git; original zips + raw data are large and not ours to redistribute)
+data/original/
+data/raw/
+data/interim/
+data/processed/
+
+# Outputs
+outputs/models/*
+!outputs/models/.gitkeep
+outputs/submissions/*
+!outputs/submissions/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.ipynb_checkpoints/
+
+# Secrets / credentials
+.env
+kaggle.json
+*.pem
+id_rsa*
+
+# OS junk
+.DS_Store
+__MACOSX/

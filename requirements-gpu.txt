@@ -1,0 +1,8 @@
+# Etapes C/D — GPU, a installer cote calcul distant (Kaggle Notebook / PC perso), pas ici
+-r requirements-local.txt
+torch>=2.3
+transformers>=4.42
+sentence-transformers>=3.0
+peft>=0.11          # LoRA pour le fine-tuning leger (etape C)
+torch-geometric>=2.5  # GNN heterogene (etape D)
+accelerate>=0.31
