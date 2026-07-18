@@ -1,6 +1,5 @@
-# Data (kept out of git; original zips + raw data are large and not ours to redistribute)
-data/original/
-data/raw/
+# Data : raw + original SONT versionnés pour pouvoir cloner et bosser sur n'importe quelle machine.
+# Seuls les dérivés régénérables sont exclus.
 data/interim/
 data/processed/
 
